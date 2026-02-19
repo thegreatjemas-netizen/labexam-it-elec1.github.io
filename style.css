@@ -1,0 +1,299 @@
+/* ===== style.css – refined background + colored profile borders + list dividers ===== */
+/* Color palette: black, white, off-white, gray, with subtle background texture */
+
+/* ----- global reset & typography ----- */
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    color: #1e1e1e;
+    line-height: 1.6;
+    margin: 0;
+    padding: 0;
+    font-weight: 400;
+    min-height: 100vh;
+    position: relative;
+
+    /* default gradient (James) – overridden by body classes */
+    background: linear-gradient(145deg, #e6ecf0 0%, #dae1e7 100%);
+}
+
+/* per‑person background gradients */
+body.james {
+    background: linear-gradient(145deg, #e6ecf0 0%, #dae1e7 100%);
+}
+body.roselle {
+    background: linear-gradient(145deg, #e8e6f0 0%, #dbd6e7 100%);
+}
+body.jayson {
+    background: linear-gradient(145deg, #e6f0e8 0%, #d9e7db 100%);
+}
+body.ann {
+    background: linear-gradient(145deg, #f0ece6 0%, #e7e0d6 100%);
+}
+body.francine {
+    background: linear-gradient(145deg, #f0e6ea 0%, #e7d6dd 100%);
+}
+body.daphne {
+    background: linear-gradient(145deg, #f0eae6 0%, #e7ddd6 100%);
+}
+
+/* profile image border colors – match each person */
+body.james .profile-img {
+    border-color: #add8e6; /* light blue */
+}
+body.roselle .profile-img {
+    border-color: #ff9999; /* light red */
+}
+body.jayson .profile-img {
+    border-color: #ffb347; /* light orange */
+}
+body.ann .profile-img {
+    border-color: #ffb6c1; /* light pink */
+}
+body.francine .profile-img {
+    border-color: #c3b1e1; /* light purple */
+}
+body.daphne .profile-img {
+    border-color: #98fb98; /* light green */
+}
+
+/* subtle noise overlay – same for all */
+body::after {
+    content: '';
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    pointer-events: none;
+    background-image: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMzAwIj48ZmlsdGVyIGlkPSJmIj48ZmVUdXJidWxlbmNlIHR5cGU9ImZyYWN0YWxOb2lzZSIgYmFzZUZyZXF1ZW5jeT0iLjc0IiBudW1PY3RhdmVzPSIzIiAvPjwvZmlsdGVyPjxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbHRlcj0idXJsKCNmKSIgb3BhY2l0eT0iMC4wMjUiIC8+PC9zdmc+');
+    background-repeat: repeat;
+    opacity: 0.35;
+    mix-blend-mode: multiply;
+    z-index: -1;
+}
+
+/* ----- navbar (unchanged) ----- */
+.navbar-default {
+    background-color: #111111;
+    border: none;
+    border-bottom: 1px solid #2a2a2a;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+.navbar-default .navbar-brand {
+    color: #ffffff;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    font-size: 1.5rem;
+    transition: color 0.2s ease;
+}
+
+.navbar-default .navbar-brand:hover {
+    color: #cccccc;
+}
+
+.navbar-default .navbar-nav > li > a.nav-link {
+    background-color: #2c2c2c;
+    color: #ffffff !important;
+    border-radius: 40px;
+    padding: 8px 20px;
+    margin: 8px 5px;
+    font-weight: 500;
+    font-size: 1rem;
+    border: 1px solid transparent;
+    transition: all 0.25s ease;
+}
+
+.navbar-default .navbar-nav > li > a.nav-link:hover {
+    background-color: #3f3f3f;
+    border-color: #888;
+    transform: scale(1.02);
+}
+
+.navbar-default .navbar-nav > li > a:focus {
+    outline: none;
+}
+
+/* ----- main container (card effect) ----- */
+.resume-container {
+    background-color: #ffffff;
+    padding: 45px 50px;
+    margin-top: 30px;
+    margin-bottom: 50px;
+    border-radius: 28px;
+    box-shadow: 0 20px 35px -8px rgba(0, 0, 0, 0.15), 0 5px 12px rgba(0, 0, 0, 0.05);
+    border: 1px solid #f0f0f0;
+}
+
+/* ----- profile image (base styles) ----- */
+.profile-img {
+    width: 150px;
+    height: 150px;
+    object-fit: cover;
+    margin: 0 auto 25px auto;
+    border-radius: 50%;
+    border: 4px solid #f0f0f0;   /* default, overridden by person classes */
+    box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+    transition: transform 0.3s ease, border-color 0.2s ease;
+}
+
+.profile-img:hover {
+    transform: scale(1.02);
+}
+
+/* ----- headings ----- */
+h1 {
+    color: #111111;
+    font-weight: 700;
+    font-size: 2.4rem;
+    margin-top: 15px;
+    margin-bottom: 5px;
+    letter-spacing: -0.5px;
+}
+
+.lead {
+    color: #4a4a4a;
+    font-size: 1.3rem;
+    font-weight: 350;
+    border-bottom: 1px solid #dddddd;
+    display: inline-block;
+    padding-bottom: 8px;
+    margin-bottom: 15px;
+}
+
+h3 {
+    font-weight: 600;
+    font-size: 1.8rem;
+    border-bottom: 3px solid #111111;
+    padding-bottom: 8px;
+    margin-top: 30px;
+    margin-bottom: 20px;
+    display: inline-block;
+    letter-spacing: -0.2px;
+    color: #1e1e1e;
+}
+
+/* ----- about text ----- */
+p {
+    font-size: 1.1rem;
+    color: #2e2e2e;
+    margin-bottom: 20px;
+}
+
+/* ----- table styling (with list separators) ----- */
+.table {
+    border-collapse: separate;
+    border-spacing: 0;
+    width: 100%;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+    margin-top: 15px;
+}
+
+.table th {
+    background-color: #111111;
+    color: #ffffff;
+    font-weight: 600;
+    font-size: 1.1rem;
+    padding: 14px 18px;
+    border: none;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+}
+
+.table td {
+    background-color: #ffffff;
+    color: #1e1e1e;
+    padding: 14px 18px;
+    border: 1px solid #eaeaea;
+    font-weight: 400;
+}
+
+/* list styling inside table cells */
+.table td ul, .table td ol {
+    padding-left: 20px;      /* keeps bullets/numbers visible */
+    margin-bottom: 0;        /* removes default bottom margin */
+}
+
+.table td li {
+    line-height: 1.6;
+}
+
+/* add a light border between list items (except the last) */
+.table td ul li:not(:last-child),
+.table td ol li:not(:last-child) {
+    border-bottom: 1px solid #eaeaea;
+    padding-bottom: 10px;
+    margin-bottom: 10px;
+}
+
+/* row hover effect (still works) */
+.table tbody tr:hover td {
+    background-color: #f9f9f9;
+    transition: background-color 0.15s;
+}
+
+/* ----- horizontal rule ----- */
+hr {
+    border-top: 1px solid #dddddd;
+    margin: 30px 0;
+}
+
+/* ----- responsive adjustments ----- */
+@media (max-width: 768px) {
+    .resume-container {
+        padding: 30px 20px;
+    }
+
+    h1 {
+        font-size: 2rem;
+    }
+
+    .navbar-default .navbar-nav > li > a.nav-link {
+        padding: 6px 14px;
+        margin: 5px 2px;
+        font-size: 0.9rem;
+    }
+}
+
+/* ===== additional styles for responsive navbar toggle ===== */
+
+/* Style the toggle button (hamburger) on dark background */
+.navbar-default .navbar-toggle {
+    border-color: #555;               /* border around the button */
+    background-color: #2c2c2c;         /* match the link button color */
+    margin-top: 10px;
+    margin-bottom: 10px;
+    transition: background-color 0.2s ease;
+}
+
+.navbar-default .navbar-toggle:hover,
+.navbar-default .navbar-toggle:focus {
+    background-color: #3f3f3f;         /* slightly lighter on hover */
+}
+
+/* Icon bars inside the toggle button */
+.navbar-default .navbar-toggle .icon-bar {
+    background-color: #ffffff;          /* white bars */
+    width: 22px;
+    border-radius: 2px;
+}
+
+/* When the menu is collapsed on small screens, ensure links are still styled */
+.navbar-collapse {
+    border-top: none;                   /* remove default Bootstrap border */
+    box-shadow: none;
+}
+
+/* Adjust link styles inside the collapsed menu (stacked) */
+@media (max-width: 767px) {
+    .navbar-default .navbar-nav > li > a.nav-link {
+        margin: 5px 0;                  /* vertical spacing when stacked */
+        text-align: center;              /* optional: center the text */
+        background-color: #2c2c2c;       /* keep same background */
+        border-radius: 40px;
+    }
+
+    /* Optional: remove the right alignment on mobile */
+    .navbar-nav.navbar-right {
+        float: none !important;
+    }
+}
